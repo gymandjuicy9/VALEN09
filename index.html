@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<!-- Aesthetic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd1dc,#fff);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+/* Glass card effect */
+
+.card{
+background:rgba(255,255,255,0.8);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.1);
+}
+
+h1,h2{
+font-family:'Playfair Display',serif;
+color:#ff4d6d;
+}
+
+.hidden{display:none;}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+position:absolute;
+transition:0.3s;
+}
+
+/* YES button irresistible pulse */
+
+#yes{
+background:#ff4d6d;
+color:white;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+#no{
+background:#eee;
+}
+
+.heart{
+position:absolute;
+animation:floatUp 5s linear forwards;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0);opacity:0;}
+to{transform:translateY(-120vh);opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="card">
+<h2>Opening something special just for you ❤️</h2>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="card hidden">
+<p id="chatText"></p>
+</div>
+
+<!-- QUESTION -->
+<div id="question" class="card hidden">
+
+<h1>Will you be my Valentine? ❤️</h1>
+
+<div style="position:relative;width:300px;height:100px;margin:auto">
+
+<button id="yes">YES ❤️</button>
+<button id="no">NO 🙃</button>
+
+</div>
+
+<p id="tease"></p>
+
+</div>
+
+<script>
+
+////////////////////////////
+// FLOW
+////////////////////////////
+
+setTimeout(()=>{
+intro.classList.add("hidden");
+chat.classList.remove("hidden");
+typingChat();
+},2000);
+
+
+const message="Okay… I could have just asked normally 🙂\nBut I wanted to make this feel special...\nSo here we are ❤️";
+
+let index=0;
+
+function typingChat(){
+if(index<message.length){
+chatText.innerHTML+=message.charAt(index);
+index++;
+setTimeout(typingChat,40);
+}else{
+setTimeout(()=>{
+chat.classList.add("hidden");
+question.classList.remove("hidden");
+},1500);
+}
+}
+
+
+////////////////////////////
+// Floating hearts
+////////////////////////////
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},700);
+
+
+////////////////////////////
+// BUTTON LOGIC
+////////////////////////////
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const tease=document.getElementById("tease");
+
+yes.style.left="40px";
+no.style.left="170px";
+
+let yesScale=1;
+
+const teaseMsgs=[
+"Nice try 😄",
+"You almost got it...",
+"NO is shy today 🙂",
+"Destiny says YES ❤️",
+"Okay now you're chasing me 😌"
+];
+
+let teaseIndex=0;
+
+function moveNo(){
+
+let newX,newY;
+
+do{
+newX=Math.random()*200;
+}while(Math.abs(newX-yes.offsetLeft)<90);
+
+newY=Math.random()*40;
+
+no.style.left=newX+"px";
+no.style.top=newY+"px";
+
+tease.innerHTML=teaseMsgs[teaseIndex%teaseMsgs.length];
+teaseIndex++;
+
+yesScale+=0.05;
+yes.style.transform=`scale(${yesScale})`;
+
+}
+
+// Desktop
+no.addEventListener("mouseenter",moveNo);
+
+// Mobile finger proximity
+document.addEventListener("touchstart",function(e){
+
+const touch=e.touches[0];
+
+const noRect=no.getBoundingClientRect();
+
+const dx=Math.abs(touch.clientX-(noRect.left+noRect.width/2));
+const dy=Math.abs(touch.clientY-(noRect.top+noRect.height/2));
+
+if(dx<80 && dy<80){
+moveNo();
+}
+
+});
+
+
+////////////////////////////
+// YES CLICK
+////////////////////////////
+
+yes.onclick=()=>{
+
+document.body.innerHTML=`
+
+<div style="
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffc2d1,#fff);
+font-family:Poppins;
+">
+
+<h1 style="font-family:Playfair Display;color:#ff4d6d;font-size:42px;">
+You said YES ❤️
+</h1>
+
+<p style="font-size:22px;">
+This officially made my day 🙂
+</p>
+
+</div>
+`;
+
+for(let i=0;i<60;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.style.position="absolute";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top="-20px";
+heart.style.animation="floatUp 3s linear forwards";
+document.body.appendChild(heart);
+}
+
+};
+
+</script>
+
+</body>
+</html>
